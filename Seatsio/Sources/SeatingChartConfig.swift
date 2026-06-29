@@ -91,9 +91,9 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var onSelectedObjectUnavailable: ((SeatsioObject) -> Void)?
     public private(set) var onChartRendered: ((SeatingChart) -> Void)?
     public private(set) var onChartRenderingFailed: ((SeatingChart) -> Void)?
-    public private(set) var onPlacesPrompt: ((OnPlacesPromptParams, (Int) -> Void) -> Void)?
-    public private(set) var onTicketTypePrompt: ((OnTicketTypePromptParams, (String) -> Void) -> Void)?
-    public private(set) var onPlacesWithTicketTypesPrompt: ((OnPlacesWithTicketTypesPromptParams, ([String: Int]) -> Void) -> Void)?
+    public private(set) var onPlacesPrompt: ((OnPlacesPromptParams, @escaping (Int) -> Void) -> Void)?
+    public private(set) var onTicketTypePrompt: ((OnTicketTypePromptParams, @escaping (String) -> Void) -> Void)?
+    public private(set) var onPlacesWithTicketTypesPrompt: ((OnPlacesWithTicketTypesPromptParams, @escaping ([String: Int]) -> Void) -> Void)?
     public private(set) var onFloorChanged: ((Floor?) -> Void)?
     public private(set) var onFilteredCategoriesChanged: (([Category]) -> Void)?
     public private(set) var onChartRerenderingStarted: ((SeatingChart) -> Void)?
@@ -507,17 +507,17 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func onPlacesPrompt(_ onPlacesPrompt: @escaping (OnPlacesPromptParams, (Int) -> Void) -> ()) -> Self {
+    public func onPlacesPrompt(_ onPlacesPrompt: @escaping (OnPlacesPromptParams, @escaping (Int) -> Void) -> ()) -> Self {
         self.onPlacesPrompt = onPlacesPrompt
         return self
     }
 
-    public func onTicketTypePrompt(_ onTicketTypePrompt: @escaping (OnTicketTypePromptParams, (String) -> Void) -> ()) -> Self {
+    public func onTicketTypePrompt(_ onTicketTypePrompt: @escaping (OnTicketTypePromptParams, @escaping (String) -> Void) -> ()) -> Self {
         self.onTicketTypePrompt = onTicketTypePrompt
         return self
     }
 
-    public func onPlacesWithTicketTypesPrompt(_ onPlacesWithTicketTypesPrompt: @escaping (OnPlacesWithTicketTypesPromptParams, ([String: Int]) -> Void) -> ()) -> Self {
+    public func onPlacesWithTicketTypesPrompt(_ onPlacesWithTicketTypesPrompt: @escaping (OnPlacesWithTicketTypesPromptParams, @escaping ([String: Int]) -> Void) -> ()) -> Self {
         self.onPlacesWithTicketTypesPrompt = onPlacesWithTicketTypesPrompt
         return self
     }
