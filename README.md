@@ -16,7 +16,11 @@ dependencies: [
 ]
 ```
 
-CocoaPods Trunk became read-only in December 2026, so the last version on CocoaPods is 20.9.0. Newer versions are only available through Swift Package Manager.
+CocoaPods Trunk became read-only in December 2026, so the last version on CocoaPods is 20.9.0. To get a newer version with CocoaPods, install it from this repository:
+
+```
+pod 'seatsio', :git => 'https://github.com/seatsio/seatsio-ios.git', :tag => '20.11.0'
+```
 
 ## Usage
 
