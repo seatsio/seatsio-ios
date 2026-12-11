@@ -8,19 +8,15 @@ seatsio-ios allows rendering seats.io seating charts inside an iOS application. 
 
 ## Installation
 
-Add this to your podfile:
-
-```
-pod 'seatsio', '20.11.0'
-```
-
-Or if you prefer Swift Package Manager:
+Add this to your `Package.swift`, or add the package URL in Xcode:
 
 ```
 dependencies: [
     .package(url: "https://github.com/seatsio/seatsio-ios", from: "20.11.0")
 ]
 ```
+
+CocoaPods Trunk became read-only in December 2026, so the last version on CocoaPods is 20.9.0. Newer versions are only available through Swift Package Manager.
 
 ## Usage
 
