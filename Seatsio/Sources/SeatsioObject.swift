@@ -21,6 +21,15 @@ public struct SeatsioObject: Decodable {
     public let accessible: Bool?
     public let companionSeat: Bool?
     public let restrictedView: Bool?
+    public let plusSize: Bool?
+    public let liftUpArmrests: Bool?
+    public let semiAmbulatorySeat: Bool?
+    public let hearingImpaired: Bool?
+    public let signLanguageInterpretation: Bool?
+    public let cartServices: Bool?
+    public let vertigo: Bool?
+    public let limitedLegroom: Bool?
+    public let aisleSeat: Bool?
     public let wheelchairSpaceType: WheelchairSpaceType?
     public let disabledBySocialDistancingRules: Bool?
     public let parent: SeatParent?
@@ -42,7 +51,8 @@ public struct SeatsioObject: Decodable {
     public init(objectType: String, label: String, labels: Labels, id: String, category: Category? = nil, center: Point? = nil, pricing: SeatsioObjectPricing? = nil, status: String? = nil, forSale: Bool? = nil,
                 selectable: Bool? = nil, inSelectableChannel: Bool? = nil, selected: Bool? = nil, selectedTicketType: String? = nil, accessible: Bool? = nil, companionSeat: Bool? = nil, restrictedView: Bool? = nil,
                 disabledBySocialDistancingRules: Bool? = nil, wheelchairSpaceType: WheelchairSpaceType? = nil, parent: SeatParent?, displayObjectType: String?, extraData: JSON?, capacity: Int? = nil, numBooked: Int? = nil, numFree: Int? = nil, numSelected: Int? = nil, selectionPerTicketType: [String: Int]? = nil,
-                sectionCategory: Category? = nil, numberOfSelectableObjects: Int? = nil, numberOfSelectedObjects: Int? = nil, selectableCategories: [Category]? = nil, isInteractive: Bool? = nil, resaleListingId: String? = nil, floor: String? = nil) {
+                sectionCategory: Category? = nil, numberOfSelectableObjects: Int? = nil, numberOfSelectedObjects: Int? = nil, selectableCategories: [Category]? = nil, isInteractive: Bool? = nil, resaleListingId: String? = nil, floor: String? = nil,
+                plusSize: Bool? = nil, liftUpArmrests: Bool? = nil, semiAmbulatorySeat: Bool? = nil, hearingImpaired: Bool? = nil, signLanguageInterpretation: Bool? = nil, cartServices: Bool? = nil, vertigo: Bool? = nil, limitedLegroom: Bool? = nil, aisleSeat: Bool? = nil) {
         self.objectType = objectType
         self.label = label
         self.labels = labels
@@ -62,6 +72,15 @@ public struct SeatsioObject: Decodable {
         self.accessible = accessible
         self.companionSeat = companionSeat
         self.restrictedView = restrictedView
+        self.plusSize = plusSize
+        self.liftUpArmrests = liftUpArmrests
+        self.semiAmbulatorySeat = semiAmbulatorySeat
+        self.hearingImpaired = hearingImpaired
+        self.signLanguageInterpretation = signLanguageInterpretation
+        self.cartServices = cartServices
+        self.vertigo = vertigo
+        self.limitedLegroom = limitedLegroom
+        self.aisleSeat = aisleSeat
         self.wheelchairSpaceType = wheelchairSpaceType
         self.disabledBySocialDistancingRules = disabledBySocialDistancingRules
         self.parent = parent
