@@ -74,4 +74,12 @@ final class SeatsioObjectTests: XCTestCase {
 
         XCTAssertEqual(object.seasonStatusOverriddenQuantity, 2)
     }
+
+    func testViewFromSeatUrl() {
+        let object = decodeObject(with: """
+        "viewFromSeatUrl": "https://example.com/view.jpg"
+        """)
+
+        XCTAssertEqual(object.viewFromSeatUrl, "https://example.com/view.jpg")
+    }
 }
