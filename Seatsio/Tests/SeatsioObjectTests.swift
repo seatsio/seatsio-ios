@@ -82,4 +82,13 @@ final class SeatsioObjectTests: XCTestCase {
 
         XCTAssertEqual(object.viewFromSeatUrl, "https://example.com/view.jpg")
     }
+
+    func testAreaTypeAndLabelShown() {
+        let object = decodeObject(with: """
+        "areaType": "variableOccupancy", "labelShown": false
+        """)
+
+        XCTAssertEqual(object.areaType, "variableOccupancy")
+        XCTAssertEqual(object.labelShown, false)
+    }
 }
