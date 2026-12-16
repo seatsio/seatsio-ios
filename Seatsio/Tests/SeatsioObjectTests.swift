@@ -28,4 +28,14 @@ final class SeatsioObjectTests: XCTestCase {
         XCTAssertEqual(object.channel?.key, "vipKey")
         XCTAssertNil(object.channel?.index)
     }
+
+    func testPriceModifier() {
+        let object = decodeObject(with: """
+        "priceModifier": {"key": "aisle", "name": "Aisle", "color": "#00AAFF"}
+        """)
+
+        XCTAssertEqual(object.priceModifier?.key, "aisle")
+        XCTAssertEqual(object.priceModifier?.name, "Aisle")
+        XCTAssertEqual(object.priceModifier?.color, "#00AAFF")
+    }
 }
