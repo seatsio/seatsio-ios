@@ -66,4 +66,12 @@ final class SeatsioObjectTests: XCTestCase {
         XCTAssertNil(object.entrance)
         XCTAssertNil(object.zone)
     }
+
+    func testSeasonStatusOverriddenQuantity() {
+        let object = decodeObject(with: """
+        "seasonStatusOverriddenQuantity": 2
+        """)
+
+        XCTAssertEqual(object.seasonStatusOverriddenQuantity, 2)
+    }
 }
