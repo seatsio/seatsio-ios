@@ -1,0 +1,31 @@
+import XCTest
+@testable import Seatsio
+
+final class SeatsioObjectTests: XCTestCase {
+
+    private func decodeObject(with properties: String) -> SeatsioObject {
+        decodeSeatsioObject("""
+        {"objectType": "Seat", "label": "A-1", "id": "A-1", "labels": {"own": "1", "parent": "A", "displayedLabel": "1"}, \(properties)}
+        """)
+    }
+
+    func testChannel() {
+        let object = decodeObject(with: """
+        "channel": {"name": "VIP", "key": "vipKey", "color": "#E9B64D", "index": 3}
+        """)
+
+        XCTAssertEqual(object.channel?.name, "VIP")
+        XCTAssertEqual(object.channel?.key, "vipKey")
+        XCTAssertEqual(object.channel?.color, "#E9B64D")
+        XCTAssertEqual(object.channel?.index, 3)
+    }
+
+    func testChannelWithoutIndex() {
+        let object = decodeObject(with: """
+        "channel": {"name": "VIP", "key": "vipKey", "color": "#E9B64D"}
+        """)
+
+        XCTAssertEqual(object.channel?.key, "vipKey")
+        XCTAssertNil(object.channel?.index)
+    }
+}
