@@ -91,4 +91,24 @@ final class SeatsioObjectTests: XCTestCase {
         XCTAssertEqual(object.areaType, "variableOccupancy")
         XCTAssertEqual(object.labelShown, false)
     }
+
+    func testTableType() {
+        let object = decodeObject(with: """
+        "tableType": "bookByTable"
+        """)
+
+        XCTAssertEqual(object.tableType, "bookByTable")
+    }
+
+    func testPropertiesAreNilWhenAbsent() {
+        let object = decodeObject(with: """
+        "status": "free"
+        """)
+
+        XCTAssertNil(object.channel)
+        XCTAssertNil(object.priceModifier)
+        XCTAssertNil(object.dataPerEvent)
+        XCTAssertNil(object.areaType)
+        XCTAssertNil(object.tableType)
+    }
 }
