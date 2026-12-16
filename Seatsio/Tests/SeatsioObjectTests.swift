@@ -48,4 +48,22 @@ final class SeatsioObjectTests: XCTestCase {
         XCTAssertEqual(object.dataPerEvent?["event1"]["extraData"]["userId"].string, "123")
         XCTAssertEqual(object.dataPerEvent?["event2"]["status"].string, "free")
     }
+
+    func testEntranceAndZone() {
+        let object = decodeObject(with: """
+        "entrance": "Gate 1", "zone": "Finish line"
+        """)
+
+        XCTAssertEqual(object.entrance, "Gate 1")
+        XCTAssertEqual(object.zone, "Finish line")
+    }
+
+    func testNullEntranceAndZone() {
+        let object = decodeObject(with: """
+        "entrance": null, "zone": null
+        """)
+
+        XCTAssertNil(object.entrance)
+        XCTAssertNil(object.zone)
+    }
 }
