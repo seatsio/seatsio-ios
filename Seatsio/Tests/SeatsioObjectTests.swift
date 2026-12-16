@@ -38,4 +38,14 @@ final class SeatsioObjectTests: XCTestCase {
         XCTAssertEqual(object.priceModifier?.name, "Aisle")
         XCTAssertEqual(object.priceModifier?.color, "#00AAFF")
     }
+
+    func testDataPerEvent() {
+        let object = decodeObject(with: """
+        "dataPerEvent": {"event1": {"status": "booked", "extraData": {"userId": "123"}}, "event2": {"status": "free"}}
+        """)
+
+        XCTAssertEqual(object.dataPerEvent?["event1"]["status"].string, "booked")
+        XCTAssertEqual(object.dataPerEvent?["event1"]["extraData"]["userId"].string, "123")
+        XCTAssertEqual(object.dataPerEvent?["event2"]["status"].string, "free")
+    }
 }

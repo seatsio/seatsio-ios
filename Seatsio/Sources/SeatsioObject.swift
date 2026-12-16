@@ -49,12 +49,13 @@ public struct SeatsioObject: Decodable {
     public let isInteractive: Bool?
     public let channel: Channel?
     public let priceModifier: PriceModifier?
+    public let dataPerEvent: JSON?
 
     public init(objectType: String, label: String, labels: Labels, id: String, category: Category? = nil, center: Point? = nil, pricing: SeatsioObjectPricing? = nil, status: String? = nil, forSale: Bool? = nil,
                 selectable: Bool? = nil, inSelectableChannel: Bool? = nil, selected: Bool? = nil, selectedTicketType: String? = nil, accessible: Bool? = nil, companionSeat: Bool? = nil, restrictedView: Bool? = nil,
                 disabledBySocialDistancingRules: Bool? = nil, wheelchairSpaceType: WheelchairSpaceType? = nil, parent: SeatParent?, displayObjectType: String?, extraData: JSON?, capacity: Int? = nil, numBooked: Int? = nil, numFree: Int? = nil, numSelected: Int? = nil, selectionPerTicketType: [String: Int]? = nil,
                 sectionCategory: Category? = nil, numberOfSelectableObjects: Int? = nil, numberOfSelectedObjects: Int? = nil, selectableCategories: [Category]? = nil, isInteractive: Bool? = nil, resaleListingId: String? = nil, floor: String? = nil,
-                plusSize: Bool? = nil, liftUpArmrests: Bool? = nil, semiAmbulatorySeat: Bool? = nil, hearingImpaired: Bool? = nil, signLanguageInterpretation: Bool? = nil, cartServices: Bool? = nil, vertigo: Bool? = nil, limitedLegroom: Bool? = nil, aisleSeat: Bool? = nil, channel: Channel? = nil, priceModifier: PriceModifier? = nil) {
+                plusSize: Bool? = nil, liftUpArmrests: Bool? = nil, semiAmbulatorySeat: Bool? = nil, hearingImpaired: Bool? = nil, signLanguageInterpretation: Bool? = nil, cartServices: Bool? = nil, vertigo: Bool? = nil, limitedLegroom: Bool? = nil, aisleSeat: Bool? = nil, channel: Channel? = nil, priceModifier: PriceModifier? = nil, dataPerEvent: JSON? = nil) {
         self.objectType = objectType
         self.label = label
         self.labels = labels
@@ -103,6 +104,7 @@ public struct SeatsioObject: Decodable {
 
         self.channel = channel
         self.priceModifier = priceModifier
+        self.dataPerEvent = dataPerEvent
     }
 }
 
