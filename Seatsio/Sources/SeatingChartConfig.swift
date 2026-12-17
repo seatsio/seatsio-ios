@@ -35,8 +35,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var showActiveSectionTooltip: Bool?
     public private(set) var showViewFromYourSeat: Bool?
     public private(set) var selectionValidators: [SelectionValidator]?
-    public private(set) var categories: [Category]?
-    public private(set) var objectCategories: [String: String]?
     public private(set) var mode: SeatingChartMode?
     public private(set) var loading: String?
     public private(set) var ticketListings: [TicketListing]?
@@ -240,16 +238,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func selectionValidators(_ selectionValidators: [SelectionValidator]) -> Self {
         self.selectionValidators = selectionValidators
-        return self
-    }
-
-    public func categories(_ categories: [Category]) -> Self {
-        self.categories = categories
-        return self
-    }
-
-    public func objectCategories(_ objectCategories: [String: String]) -> Self {
-        self.objectCategories = objectCategories
         return self
     }
 
@@ -585,8 +573,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case showActiveSectionTooltip = "showActiveSectionTooltipOnMobile"
         case showViewFromYourSeat = "showViewFromYourSeatOnMobile"
         case selectionValidators
-        case categories
-        case objectCategories
         case mode
         case loading
         case ticketListings
