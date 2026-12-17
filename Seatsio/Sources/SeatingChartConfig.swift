@@ -35,7 +35,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var selectionValidators: [SelectionValidator]?
     public private(set) var mode: SeatingChartMode?
     public private(set) var loading: String?
-    public private(set) var ticketListings: [TicketListing]?
     public private(set) var holdOnSelectForGAs: Bool?
     public private(set) var holdToken: String?
     public private(set) var session: String?
@@ -233,11 +232,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func loading(_ loading: String) -> Self {
         self.loading = loading
-        return self
-    }
-
-    public func ticketListings(_ ticketListings: [TicketListing]) -> Self {
-        self.ticketListings = ticketListings
         return self
     }
 
@@ -548,7 +542,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case selectionValidators
         case mode
         case loading
-        case ticketListings
         case holdOnSelectForGAs
         case holdToken
         case session
