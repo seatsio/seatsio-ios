@@ -31,7 +31,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var legend: Legend?
     public private(set) var showMinimap: Bool?
     public private(set) var showActiveSectionTooltip: Bool?
-    public private(set) var showViewFromYourSeat: Bool?
     public private(set) var selectionValidators: [SelectionValidator]?
     public private(set) var mode: SeatingChartMode?
     public private(set) var loading: String?
@@ -212,11 +211,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func showActiveSectionTooltip(_ showActiveSectionTooltip: Bool) -> Self {
         self.showActiveSectionTooltip = showActiveSectionTooltip
-        return self
-    }
-
-    public func showViewFromYourSeat(_ showViewFromYourSeat: Bool) -> Self {
-        self.showViewFromYourSeat = showViewFromYourSeat
         return self
     }
 
@@ -538,7 +532,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case legend
         case showMinimap
         case showActiveSectionTooltip = "showActiveSectionTooltipOnMobile"
-        case showViewFromYourSeat = "showViewFromYourSeatOnMobile"
         case selectionValidators
         case mode
         case loading
