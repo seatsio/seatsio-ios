@@ -22,7 +22,6 @@ struct EventManagerConfigParams: Encodable {
     var colorScheme: String?
     var loading: String?
     var style: Style?
-    var stylePreset: String?
     var objectColor: String?
     var extraConfig: AnyEncodable?
     let divId = "chart"
@@ -44,8 +43,6 @@ public final class EventManagerConfig: SeatsioConfig {
     public private(set) var onObjectStatusChanged: ((SeatsioObject) -> Void)?
     public private(set) var onSessionInitialized: ((HoldToken) -> Void)?
     public private(set) var onHoldTokenExpired: (() -> Void)?
-    public private(set) var onBestAvailableSelected: (([SeatsioObject], Bool) -> Void)?
-    public private(set) var onBestAvailableSelectionFailed: (() -> Void)?
     public private(set) var onHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onHoldFailed: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onReleaseHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
@@ -155,16 +152,6 @@ public final class EventManagerConfig: SeatsioConfig {
         return self
     }
 
-    public func onBestAvailableSelected(_ onBestAvailableSelected: @escaping ([SeatsioObject], Bool) -> ()) -> Self {
-        self.onBestAvailableSelected = onBestAvailableSelected
-        return self
-    }
-
-    public func onBestAvailableSelectionFailed(_ onBestAvailableSelectionFailed: @escaping () -> ()) -> Self {
-        self.onBestAvailableSelectionFailed = onBestAvailableSelectionFailed
-        return self
-    }
-
     public func onHoldSucceeded(_ onHoldSucceeded: @escaping ([SeatsioObject], [TicketType]?) -> ()) -> Self {
         self.onHoldSucceeded = onHoldSucceeded
         return self
@@ -222,11 +209,6 @@ public final class EventManagerConfig: SeatsioConfig {
 
     public func colors(_ colors: Colors) -> Self {
         params.colors = colors
-        return self
-    }
-
-    public func stylePreset(_ stylePreset: String) -> Self {
-        params.stylePreset = stylePreset
         return self
     }
 

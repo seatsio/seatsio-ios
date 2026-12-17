@@ -119,20 +119,6 @@ public class SeatsioWebView: WKWebView {
             callbacks.append(buildCallbackConfigAsJS("onHoldTokenExpired"))
         }
 
-        if (self.seatsioConfig.onBestAvailableSelected != nil) {
-            bridge.register("onBestAvailableSelected") { (data, callback) in
-                self.seatsioConfig.onBestAvailableSelected!(decodeSeatsioObjects(firstArg(data)), decodeBool(secondArg(data)))
-            }
-            callbacks.append(buildCallbackConfigAsJS("onBestAvailableSelected"))
-        }
-
-        if (self.seatsioConfig.onBestAvailableSelectionFailed != nil) {
-            bridge.register("onBestAvailableSelectionFailed") { (data, callback) in
-                self.seatsioConfig.onBestAvailableSelectionFailed!()
-            }
-            callbacks.append(buildCallbackConfigAsJS("onBestAvailableSelectionFailed"))
-        }
-
         if (self.seatsioConfig.onHoldSucceeded != nil) {
             bridge.register("onHoldSucceeded") { (data, callback) in
                 self.seatsioConfig.onHoldSucceeded!(decodeSeatsioObjects(firstArg(data)), decodeTicketTypes(secondArg(data)))
@@ -326,10 +312,6 @@ func decodeCategories(_ data: Any) -> [Category] {
 
 func decodeFloat(_ data: Any) -> Float {
     return (data as! NSString).floatValue
-}
-
-func decodeBool(_ data: Any) -> Bool {
-    return (data as! NSString).boolValue
 }
 
 func decodeTicketType(_ data: Any) -> TicketType? {
