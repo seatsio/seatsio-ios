@@ -171,7 +171,7 @@ public class SeatingChart {
     }
 
     public func trySelectObjects(_ objects: [SelectedObject]) {
-        seatsioWebView.bridge.call("trySelectObjects", data: toJsonString(AnyEncodable(value: objects)))
+        seatsioWebView.bridge.call("trySelectObjects", data: toJsonObject(AnyEncodable(value: objects)))
     }
 
     public func doSelectObjects(_ labels: [String]) {
@@ -179,7 +179,7 @@ public class SeatingChart {
     }
 
     public func doSelectObjects(_ objects: [SelectedObject]) {
-        seatsioWebView.bridge.call("doSelectObjects", data: toJsonString(AnyEncodable(value: objects)))
+        seatsioWebView.bridge.call("doSelectObjects", data: toJsonObject(AnyEncodable(value: objects)))
     }
 
     public func zoomToFilteredCategories() {
@@ -190,6 +190,11 @@ public class SeatingChart {
 func toJsonString(_ o: AnyEncodable) -> String {
     let data = try! JSONEncoder().encode(o)
     return String(data: data, encoding: .utf8)!
+}
+
+func toJsonObject(_ o: AnyEncodable) -> Any {
+    let data = try! JSONEncoder().encode(o)
+    return try! JSONSerialization.jsonObject(with: data)
 }
 
 func nullToNil(value: Any?) -> Any? {
