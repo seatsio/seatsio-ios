@@ -20,7 +20,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var selectableObjects: [String]?
     public private(set) var language: String?
     public private(set) var messages: [String: String]?
-    public private(set) var priceLevelsTooltipMessage: String?
     public private(set) var maxSelectedObjects: AnyEncodable?
     public private(set) var availableCategories: [String]?
     public private(set) var unavailableCategories: [String]?
@@ -149,11 +148,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func messages(_ messages: [String: String]) -> Self {
         self.messages = messages
-        return self
-    }
-
-    public func priceLevelsTooltipMessage(_ priceLevelsTooltipMessage: String) -> Self {
-        self.priceLevelsTooltipMessage = priceLevelsTooltipMessage
         return self
     }
 
@@ -540,7 +534,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case selectableObjects
         case language
         case messages
-        case priceLevelsTooltipMessage
         case maxSelectedObjects
         case availableCategories
         case unavailableCategories
