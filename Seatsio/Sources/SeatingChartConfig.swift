@@ -55,7 +55,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var showZoomOutButtonOnMobile: Bool?
     public private(set) var colorScheme: String?
     public private(set) var colors: Colors?
-    public private(set) var stylePreset: String?
     public private(set) var style: Style?
     public private(set) var showFullScreenButton: Bool = false
     public private(set) var showAccessibilityFilter: Bool = true
@@ -517,11 +516,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func stylePreset(_ stylePreset: String) -> Self {
-        self.stylePreset = stylePreset
-        return self
-    }
-
     public func style(_ style: Style) -> Self {
         self.style = style
         return self
@@ -593,7 +587,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case showSectionPricingOverlay
         case colorScheme
         case colors
-        case stylePreset
         case style
         case showFullScreenButton
         case showAccessibilityFilter

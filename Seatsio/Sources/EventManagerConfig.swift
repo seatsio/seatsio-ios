@@ -22,7 +22,6 @@ struct EventManagerConfigParams: Encodable {
     var colorScheme: String?
     var loading: String?
     var style: Style?
-    var stylePreset: String?
     var objectColor: String?
     var extraConfig: AnyEncodable?
     let divId = "chart"
@@ -210,11 +209,6 @@ public final class EventManagerConfig: SeatsioConfig {
 
     public func colors(_ colors: Colors) -> Self {
         params.colors = colors
-        return self
-    }
-
-    public func stylePreset(_ stylePreset: String) -> Self {
-        params.stylePreset = stylePreset
         return self
     }
 
