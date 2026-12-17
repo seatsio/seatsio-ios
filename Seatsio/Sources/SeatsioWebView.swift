@@ -376,7 +376,11 @@ func decodeOnPlacesWithTicketTypesPromptParams(_ data: Any) -> OnPlacesWithTicke
     return try! JSONDecoder().decode(OnPlacesWithTicketTypesPromptParams.self, from: dataToDecode)
 }
 
-func decodeFloor(_ data: Any) -> Floor {
+func decodeFloor(_ data: Any) -> Floor? {
+    if (data is NSNull) {
+        return nil
+    }
+
     let dataToDecode = (data as! String).data(using: .utf8)!
     return try! JSONDecoder().decode(Floor.self, from: dataToDecode)
 }
