@@ -10,7 +10,6 @@ public struct SeatsioObject: Decodable {
     public let floor: String?
 
     public let category: Category?
-    public let center: Point?
     public let pricing: SeatsioObjectPricing?
     public let status: String?
     public let forSale: Bool?
@@ -47,7 +46,7 @@ public struct SeatsioObject: Decodable {
     public let selectableCategories: [Category]?
     public let isInteractive: Bool?
 
-    public init(objectType: String, label: String, labels: Labels, id: String, category: Category? = nil, center: Point? = nil, pricing: SeatsioObjectPricing? = nil, status: String? = nil, forSale: Bool? = nil,
+    public init(objectType: String, label: String, labels: Labels, id: String, category: Category? = nil, pricing: SeatsioObjectPricing? = nil, status: String? = nil, forSale: Bool? = nil,
                 selectable: Bool? = nil, inSelectableChannel: Bool? = nil, selected: Bool? = nil, selectedTicketType: String? = nil, accessible: Bool? = nil, companionSeat: Bool? = nil, restrictedView: Bool? = nil,
                 wheelchairSpaceType: WheelchairSpaceType? = nil, parent: SeatParent?, displayObjectType: String?, extraData: JSON?, capacity: Int? = nil, numBooked: Int? = nil, numFree: Int? = nil, numSelected: Int? = nil, selectionPerTicketType: [String: Int]? = nil,
                 sectionCategory: Category? = nil, numberOfSelectableObjects: Int? = nil, numberOfSelectedObjects: Int? = nil, selectableCategories: [Category]? = nil, isInteractive: Bool? = nil, resaleListingId: String? = nil, floor: String? = nil,
@@ -60,7 +59,6 @@ public struct SeatsioObject: Decodable {
         self.floor = floor
 
         self.category = category
-        self.center = center
         self.pricing = pricing
         self.status = status
         self.forSale = forSale
