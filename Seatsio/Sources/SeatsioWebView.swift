@@ -348,6 +348,10 @@ func decodeTicketType(_ data: Any) -> TicketType? {
 }
 
 func decodeTicketTypes(_ data: Any) -> [TicketType]? {
+    if (data is NSNull) {
+        return nil
+    }
+
     let dataToDecode = (data as! String).data(using: .utf8)!
     do {
         return try JSONDecoder().decode([TicketType].self, from: dataToDecode)
