@@ -44,8 +44,6 @@ public final class EventManagerConfig: SeatsioConfig {
     public private(set) var onObjectStatusChanged: ((SeatsioObject) -> Void)?
     public private(set) var onSessionInitialized: ((HoldToken) -> Void)?
     public private(set) var onHoldTokenExpired: (() -> Void)?
-    public private(set) var onBestAvailableSelected: (([SeatsioObject], Bool) -> Void)?
-    public private(set) var onBestAvailableSelectionFailed: (() -> Void)?
     public private(set) var onHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onHoldFailed: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onReleaseHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
@@ -152,16 +150,6 @@ public final class EventManagerConfig: SeatsioConfig {
 
     public func onHoldTokenExpired(_ onHoldTokenExpired: @escaping () -> ()) -> Self {
         self.onHoldTokenExpired = onHoldTokenExpired
-        return self
-    }
-
-    public func onBestAvailableSelected(_ onBestAvailableSelected: @escaping ([SeatsioObject], Bool) -> ()) -> Self {
-        self.onBestAvailableSelected = onBestAvailableSelected
-        return self
-    }
-
-    public func onBestAvailableSelectionFailed(_ onBestAvailableSelectionFailed: @escaping () -> ()) -> Self {
-        self.onBestAvailableSelectionFailed = onBestAvailableSelectionFailed
         return self
     }
 

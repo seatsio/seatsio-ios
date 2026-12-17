@@ -26,7 +26,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var unavailableCategories: [String]?
     public private(set) var filteredCategories: [String]?
     public private(set) var categoryFilter: CategoryFilter?
-    public private(set) var selectBestAvailable: BestAvailable?
     public private(set) var alwaysShowSectionContents: Bool?
     public private(set) var showSectionContents: String?
     public private(set) var showLegend: Bool?
@@ -81,8 +80,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var onObjectStatusChanged: ((SeatsioObject) -> Void)?
     public private(set) var onSessionInitialized: ((HoldToken) -> Void)?
     public private(set) var onHoldTokenExpired: (() -> Void)?
-    public private(set) var onBestAvailableSelected: (([SeatsioObject], Bool) -> Void)?
-    public private(set) var onBestAvailableSelectionFailed: (() -> Void)?
     public private(set) var onHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onHoldFailed: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onReleaseHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
@@ -197,11 +194,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func filteredCategories(_ filteredCategories: [String]) -> Self {
         self.filteredCategories = filteredCategories
-        return self
-    }
-
-    public func selectBestAvailable(_ selectBestAvailable: BestAvailable) -> Self {
-        self.selectBestAvailable = selectBestAvailable
         return self
     }
 
@@ -431,16 +423,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func onBestAvailableSelected(_ onBestAvailableSelected: @escaping ([SeatsioObject], Bool) -> ()) -> Self {
-        self.onBestAvailableSelected = onBestAvailableSelected
-        return self
-    }
-
-    public func onBestAvailableSelectionFailed(_ onBestAvailableSelectionFailed: @escaping () -> ()) -> Self {
-        self.onBestAvailableSelectionFailed = onBestAvailableSelectionFailed
-        return self
-    }
-
     public func onHoldSucceeded(_ onHoldSucceeded: @escaping ([SeatsioObject], [TicketType]?) -> ()) -> Self {
         self.onHoldSucceeded = onHoldSucceeded
         return self
@@ -594,7 +576,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case availableCategories
         case unavailableCategories
         case filteredCategories
-        case selectBestAvailable
         case alwaysShowSectionContents
         case showSectionContents
         case showLegend
