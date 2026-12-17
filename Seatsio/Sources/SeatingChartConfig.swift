@@ -43,7 +43,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var objectLabel: String?
     public private(set) var objectIcon: String?
     public private(set) var isObjectVisible: String?
-    public private(set) var canGASelectionBeIncreased: String?
     public private(set) var objectColor: String?
     public private(set) var sectionColor: String?
     public private(set) var extraConfig: AnyEncodable?
@@ -293,11 +292,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func isObjectVisibleJavascriptFunction(_ isObjectVisible: String) -> Self {
         self.isObjectVisible = isObjectVisible
-        return self
-    }
-
-    public func canGASelectionBeIncreased(_ canGASelectionBeIncreased: String) -> Self {
-        self.canGASelectionBeIncreased = canGASelectionBeIncreased
         return self
     }
 
@@ -568,7 +562,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case objectLabel
         case objectIcon
         case isObjectVisible
-        case canGASelectionBeIncreased
         case objectColor
         case sectionColor
         case extraConfig
