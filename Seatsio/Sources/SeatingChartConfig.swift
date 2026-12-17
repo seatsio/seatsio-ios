@@ -26,7 +26,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var unavailableCategories: [String]?
     public private(set) var filteredCategories: [String]?
     public private(set) var categoryFilter: CategoryFilter?
-    public private(set) var alwaysShowSectionContents: Bool?
     public private(set) var showSectionContents: String?
     public private(set) var showLegend: Bool?
     public private(set) var showSeatLabels: Bool?
@@ -191,12 +190,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func filteredCategories(_ filteredCategories: [String]) -> Self {
         self.filteredCategories = filteredCategories
-        return self
-    }
-
-    @available(*, deprecated, message: "use showSectionContents('always') instead")
-    public func alwaysShowSectionContents(_ alwaysShowSectionContents: Bool) -> Self {
-        self.alwaysShowSectionContents = alwaysShowSectionContents
         return self
     }
 
@@ -558,7 +551,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case availableCategories
         case unavailableCategories
         case filteredCategories
-        case alwaysShowSectionContents
         case showSectionContents
         case showLegend
         case showSeatLabels
