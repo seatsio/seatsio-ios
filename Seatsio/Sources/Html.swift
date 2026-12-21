@@ -64,10 +64,6 @@ let HTML = """
                         chart.startNewSession()
                     });
 
-                    window.bridge.register("selectBestAvailable", function(data, callback) {
-                        chart.selectBestAvailable(JSON.parse(data))
-                    });
-
                     window.bridge.register("holdBestAvailable", function(data, callback) {
                         chart.holdBestAvailable(JSON.parse(data)).then(result => callback(JSON.stringify(result)), error => callback(null))
                     });

@@ -15,8 +15,6 @@ public protocol SeatsioConfig {
     var onObjectStatusChanged: ((SeatsioObject) -> Void)? { get }
     var onSessionInitialized: ((HoldToken) -> Void)? { get }
     var onHoldTokenExpired: (() -> Void)? { get }
-    var onBestAvailableSelected: (([SeatsioObject], Bool) -> Void)? { get }
-    var onBestAvailableSelectionFailed: (() -> Void)? { get }
     var onHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)? { get }
     var onHoldFailed: (([SeatsioObject], [TicketType]?) -> Void)? { get }
     var onReleaseHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)? { get }

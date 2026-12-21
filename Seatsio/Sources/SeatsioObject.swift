@@ -10,7 +10,6 @@ public struct SeatsioObject: Decodable {
     public let floor: String?
 
     public let category: Category?
-    public let center: Point?
     public let pricing: SeatsioObjectPricing?
     public let status: String?
     public let forSale: Bool?
@@ -31,7 +30,6 @@ public struct SeatsioObject: Decodable {
     public let limitedLegroom: Bool?
     public let aisleSeat: Bool?
     public let wheelchairSpaceType: WheelchairSpaceType?
-    public let disabledBySocialDistancingRules: Bool?
     public let parent: SeatParent?
     public let displayObjectType: String?
     public let extraData: JSON?
@@ -58,9 +56,9 @@ public struct SeatsioObject: Decodable {
     public let labelShown: Bool?
     public let tableType: String?
 
-    public init(objectType: String, label: String, labels: Labels, id: String, category: Category? = nil, center: Point? = nil, pricing: SeatsioObjectPricing? = nil, status: String? = nil, forSale: Bool? = nil,
+    public init(objectType: String, label: String, labels: Labels, id: String, category: Category? = nil, pricing: SeatsioObjectPricing? = nil, status: String? = nil, forSale: Bool? = nil,
                 selectable: Bool? = nil, inSelectableChannel: Bool? = nil, selected: Bool? = nil, selectedTicketType: String? = nil, accessible: Bool? = nil, companionSeat: Bool? = nil, restrictedView: Bool? = nil,
-                disabledBySocialDistancingRules: Bool? = nil, wheelchairSpaceType: WheelchairSpaceType? = nil, parent: SeatParent?, displayObjectType: String?, extraData: JSON?, capacity: Int? = nil, numBooked: Int? = nil, numFree: Int? = nil, numSelected: Int? = nil, selectionPerTicketType: [String: Int]? = nil,
+                wheelchairSpaceType: WheelchairSpaceType? = nil, parent: SeatParent?, displayObjectType: String?, extraData: JSON?, capacity: Int? = nil, numBooked: Int? = nil, numFree: Int? = nil, numSelected: Int? = nil, selectionPerTicketType: [String: Int]? = nil,
                 sectionCategory: Category? = nil, numberOfSelectableObjects: Int? = nil, numberOfSelectedObjects: Int? = nil, selectableCategories: [Category]? = nil, isInteractive: Bool? = nil, resaleListingId: String? = nil, floor: String? = nil,
                 plusSize: Bool? = nil, liftUpArmrests: Bool? = nil, semiAmbulatorySeat: Bool? = nil, hearingImpaired: Bool? = nil, signLanguageInterpretation: Bool? = nil, cartServices: Bool? = nil, vertigo: Bool? = nil, limitedLegroom: Bool? = nil, aisleSeat: Bool? = nil, channel: Channel? = nil, priceModifier: PriceModifier? = nil, dataPerEvent: JSON? = nil, entrance: String? = nil, zone: String? = nil, seasonStatusOverriddenQuantity: Int? = nil, viewFromSeatUrl: String? = nil, areaType: String? = nil, labelShown: Bool? = nil, tableType: String? = nil) {
         self.objectType = objectType
@@ -71,7 +69,6 @@ public struct SeatsioObject: Decodable {
         self.floor = floor
 
         self.category = category
-        self.center = center
         self.pricing = pricing
         self.status = status
         self.forSale = forSale
@@ -92,7 +89,6 @@ public struct SeatsioObject: Decodable {
         self.limitedLegroom = limitedLegroom
         self.aisleSeat = aisleSeat
         self.wheelchairSpaceType = wheelchairSpaceType
-        self.disabledBySocialDistancingRules = disabledBySocialDistancingRules
         self.parent = parent
         self.displayObjectType = displayObjectType
         self.extraData = extraData

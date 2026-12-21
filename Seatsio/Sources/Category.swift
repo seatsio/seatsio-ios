@@ -6,14 +6,12 @@ public struct Category: Codable {
     public let color: String
     public let label: String?
     public let accessible: Bool?
-    public let seatShape: String?
 
-    public init(key: String, color: String, label: String? = nil, accessible: Bool? = nil, seatShape: String? = nil) {
+    public init(key: String, color: String, label: String? = nil, accessible: Bool? = nil) {
         self.key = key
         self.color = color
         self.label = label
         self.accessible = accessible
-        self.seatShape = seatShape
     }
 
     public init(from decoder: Decoder) throws {
@@ -26,7 +24,6 @@ public struct Category: Codable {
         color = try container.decode(String.self, forKey: .color)
         label = try container.decodeIfPresent(String.self, forKey: .label)
         accessible = try container.decodeIfPresent(Bool.self, forKey: .accessible)
-        seatShape = try container.decodeIfPresent(String.self, forKey: .seatShape)
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -34,6 +31,5 @@ public struct Category: Codable {
         case color
         case label
         case accessible
-        case seatShape
     }
 }

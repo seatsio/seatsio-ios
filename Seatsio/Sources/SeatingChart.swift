@@ -64,10 +64,6 @@ public class SeatingChart {
         seatsioWebView.bridge.call("deselectCategories", data: categories)
     }
 
-    public func selectBestAvailable(_ bestAvailable: BestAvailable) {
-        seatsioWebView.bridge.call("selectBestAvailable", data: toJsonString(AnyEncodable(value: bestAvailable)))
-    }
-
     public func holdBestAvailable(_ bestAvailableForHolding: BestAvailableForHolding, _ callback: @escaping (BestAvailableHeldResult) -> (), _ errorCallback: @escaping (String) -> () = { _ in }) {
         seatsioWebView.bridge.call(
                 "holdBestAvailable",

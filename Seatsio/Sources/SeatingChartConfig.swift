@@ -20,34 +20,26 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var selectableObjects: [String]?
     public private(set) var language: String?
     public private(set) var messages: [String: String]?
-    public private(set) var priceLevelsTooltipMessage: String?
     public private(set) var maxSelectedObjects: AnyEncodable?
     public private(set) var availableCategories: [String]?
     public private(set) var unavailableCategories: [String]?
     public private(set) var filteredCategories: [String]?
     public private(set) var categoryFilter: CategoryFilter?
-    public private(set) var selectBestAvailable: BestAvailable?
-    public private(set) var alwaysShowSectionContents: Bool?
     public private(set) var showSectionContents: String?
     public private(set) var showLegend: Bool?
     public private(set) var showSeatLabels: Bool?
     public private(set) var legend: Legend?
     public private(set) var showMinimap: Bool?
     public private(set) var showActiveSectionTooltip: Bool?
-    public private(set) var showViewFromYourSeat: Bool?
     public private(set) var selectionValidators: [SelectionValidator]?
-    public private(set) var categories: [Category]?
-    public private(set) var objectCategories: [String: String]?
     public private(set) var mode: SeatingChartMode?
     public private(set) var loading: String?
-    public private(set) var ticketListings: [TicketListing]?
     public private(set) var holdOnSelectForGAs: Bool?
     public private(set) var holdToken: String?
     public private(set) var session: String?
     public private(set) var objectLabel: String?
     public private(set) var objectIcon: String?
     public private(set) var isObjectVisible: String?
-    public private(set) var canGASelectionBeIncreased: String?
     public private(set) var objectColor: String?
     public private(set) var sectionColor: String?
     public private(set) var extraConfig: AnyEncodable?
@@ -58,7 +50,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var showZoomOutButtonOnMobile: Bool?
     public private(set) var colorScheme: String?
     public private(set) var colors: Colors?
-    public private(set) var stylePreset: String?
     public private(set) var style: Style?
     public private(set) var showFullScreenButton: Bool = false
     public private(set) var showAccessibilityFilter: Bool = true
@@ -81,8 +72,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
     public private(set) var onObjectStatusChanged: ((SeatsioObject) -> Void)?
     public private(set) var onSessionInitialized: ((HoldToken) -> Void)?
     public private(set) var onHoldTokenExpired: (() -> Void)?
-    public private(set) var onBestAvailableSelected: (([SeatsioObject], Bool) -> Void)?
-    public private(set) var onBestAvailableSelectionFailed: (() -> Void)?
     public private(set) var onHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onHoldFailed: (([SeatsioObject], [TicketType]?) -> Void)?
     public private(set) var onReleaseHoldSucceeded: (([SeatsioObject], [TicketType]?) -> Void)?
@@ -160,11 +149,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func priceLevelsTooltipMessage(_ priceLevelsTooltipMessage: String) -> Self {
-        self.priceLevelsTooltipMessage = priceLevelsTooltipMessage
-        return self
-    }
-
     public func maxSelectedObjects(_ maxSelectedObjects: Int) -> Self {
         self.maxSelectedObjects = AnyEncodable(value: maxSelectedObjects)
         return self
@@ -200,17 +184,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func selectBestAvailable(_ selectBestAvailable: BestAvailable) -> Self {
-        self.selectBestAvailable = selectBestAvailable
-        return self
-    }
-
-    @available(*, deprecated, message: "use showSectionContents('always') instead")
-    public func alwaysShowSectionContents(_ alwaysShowSectionContents: Bool) -> Self {
-        self.alwaysShowSectionContents = alwaysShowSectionContents
-        return self
-    }
-
     public func showSectionContents(_ showSectionContents: String) -> Self {
         self.showSectionContents = showSectionContents
         return self
@@ -241,23 +214,8 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func showViewFromYourSeat(_ showViewFromYourSeat: Bool) -> Self {
-        self.showViewFromYourSeat = showViewFromYourSeat
-        return self
-    }
-
     public func selectionValidators(_ selectionValidators: [SelectionValidator]) -> Self {
         self.selectionValidators = selectionValidators
-        return self
-    }
-
-    public func categories(_ categories: [Category]) -> Self {
-        self.categories = categories
-        return self
-    }
-
-    public func objectCategories(_ objectCategories: [String: String]) -> Self {
-        self.objectCategories = objectCategories
         return self
     }
 
@@ -268,11 +226,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func loading(_ loading: String) -> Self {
         self.loading = loading
-        return self
-    }
-
-    public func ticketListings(_ ticketListings: [TicketListing]) -> Self {
-        self.ticketListings = ticketListings
         return self
     }
 
@@ -321,11 +274,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func isObjectVisibleJavascriptFunction(_ isObjectVisible: String) -> Self {
         self.isObjectVisible = isObjectVisible
-        return self
-    }
-
-    public func canGASelectionBeIncreased(_ canGASelectionBeIncreased: String) -> Self {
-        self.canGASelectionBeIncreased = canGASelectionBeIncreased
         return self
     }
 
@@ -428,16 +376,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
 
     public func onHoldTokenExpired(_ onHoldTokenExpired: @escaping () -> ()) -> Self {
         self.onHoldTokenExpired = onHoldTokenExpired
-        return self
-    }
-
-    public func onBestAvailableSelected(_ onBestAvailableSelected: @escaping ([SeatsioObject], Bool) -> ()) -> Self {
-        self.onBestAvailableSelected = onBestAvailableSelected
-        return self
-    }
-
-    public func onBestAvailableSelectionFailed(_ onBestAvailableSelectionFailed: @escaping () -> ()) -> Self {
-        self.onBestAvailableSelectionFailed = onBestAvailableSelectionFailed
         return self
     }
 
@@ -547,11 +485,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         return self
     }
 
-    public func stylePreset(_ stylePreset: String) -> Self {
-        self.stylePreset = stylePreset
-        return self
-    }
-
     public func style(_ style: Style) -> Self {
         self.style = style
         return self
@@ -589,33 +522,25 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case selectableObjects
         case language
         case messages
-        case priceLevelsTooltipMessage
         case maxSelectedObjects
         case availableCategories
         case unavailableCategories
         case filteredCategories
-        case selectBestAvailable
-        case alwaysShowSectionContents
         case showSectionContents
         case showLegend
         case showSeatLabels
         case legend
         case showMinimap
         case showActiveSectionTooltip = "showActiveSectionTooltipOnMobile"
-        case showViewFromYourSeat = "showViewFromYourSeatOnMobile"
         case selectionValidators
-        case categories
-        case objectCategories
         case mode
         case loading
-        case ticketListings
         case holdOnSelectForGAs
         case holdToken
         case session
         case objectLabel
         case objectIcon
         case isObjectVisible
-        case canGASelectionBeIncreased
         case objectColor
         case sectionColor
         case extraConfig
@@ -626,7 +551,6 @@ public class SeatingChartConfig: SeatsioConfig, Encodable {
         case showSectionPricingOverlay
         case colorScheme
         case colors
-        case stylePreset
         case style
         case showFullScreenButton
         case showAccessibilityFilter
