@@ -120,14 +120,15 @@ SeatingChartConfig()
     })
 ```
 
-### extraData
+### extraData and dataPerEvent
 
-`extraData` on objects is exposed as a `JSON` object from [`SwiftyJSON`](https://github.com/SwiftyJSON/SwiftyJSON):
+`extraData` and `dataPerEvent` on objects are exposed as `JSON` objects from [`SwiftyJSON`](https://github.com/SwiftyJSON/SwiftyJSON):
 
 ```swift
 SeatingChartConfig()
     .onObjectSelected({ (object, ticketType) in
         print(object.extraData!["foo"])
+        print(object.dataPerEvent!["eventKey1"]["status"])
     })
 ```
 
