@@ -73,7 +73,7 @@ public class SeatingChart {
                 "holdBestAvailable",
                 data: toJsonString(AnyEncodable(value: bestAvailableForHolding)),
                 callback: { (response) in
-                    if response == nil {
+                    if nullToNil(value: response) == nil {
                         errorCallback("Failed to hold best available seats")
                     } else {
                         let dataToDecode = (response as! String).data(using: .utf8)!
