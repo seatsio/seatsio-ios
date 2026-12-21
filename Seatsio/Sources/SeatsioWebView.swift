@@ -204,6 +204,13 @@ public class SeatsioWebView: WKWebView {
         }
 
         if let seatingChartConfig = self.seatsioConfig as? SeatingChartConfig {
+            if (seatingChartConfig.onSelectedObjectUnavailable != nil) {
+                bridge.register("onSelectedObjectUnavailable") { (data, callback) in
+                    seatingChartConfig.onSelectedObjectUnavailable!(decodeSeatsioObject(firstArg(data)))
+                }
+                callbacks.append(buildCallbackConfigAsJS("onSelectedObjectUnavailable"))
+            }
+
             if (seatingChartConfig.onPlacesPrompt != nil) {
                 bridge.register("onPlacesPrompt") { (data, callback) in
                     seatingChartConfig.onPlacesPrompt!(decodeOnPlacesPromptParams(firstArg(data)), {(data: Int) -> () in self.callInternalCallback("onPlacesPrompt", data)})
